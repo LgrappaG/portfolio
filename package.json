@@ -1,7 +1,7 @@
 {
   "name": "lgrappag-portfolio",
   "version": "2.0.0",
-  "description": "Engine Workbench portfolio for LgrappaG — systems, desktop tooling, 3D/Unity plugins, and local AI.",
+  "description": "Personal portfolio for LgrappaG — Game Developer & Systems Engineer.",
   "private": true,
   "type": "module",
   "scripts": {

@@ -297,9 +297,9 @@ const CURATED_SEEDS: CuratedProjectSeed[] = [
     runtime: 'React 19 / Vite / Canvas 2D',
     fallbackLanguage: 'TypeScript',
     summary:
-      'This static Engine Workbench portfolio built with React, TypeScript, Tailwind CSS v4, build-time GitHub snapshots, and a custom Canvas 2D force graph.',
+      'This static portfolio built with React, TypeScript, Tailwind CSS v4, build-time GitHub snapshots, and a custom Canvas 2D force graph.',
     architectureNote:
-      'Replaces the earlier Next.js static export and unused Express backend with build-time GitHub sync, a split-pane Inspector, and collision-free force simulation.',
+      'Replaces the earlier Next.js static export and unused Express backend with build-time GitHub sync, an editorial project view, and collision-free force simulation.',
     highlights: [
       'Build-time GitHub API snapshot avoids client-side 60 req/hr rate limits',
       'Custom physics and label collision-avoidance engine for the Universe graph',
@@ -308,7 +308,7 @@ const CURATED_SEEDS: CuratedProjectSeed[] = [
     pipeline: [
       { label: 'GitHub Sync', detail: 'Build snapshot' },
       { label: 'Curated Layer', detail: 'Typed merge' },
-      { label: 'Workbench UI', detail: 'Scene + Inspector' },
+      { label: 'Static UI', detail: 'React + Router' },
       { label: 'GitHub Pages', detail: 'Static dist' },
     ],
   },
