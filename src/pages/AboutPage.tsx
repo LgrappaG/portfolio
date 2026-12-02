@@ -1,51 +1,53 @@
-import { DISCIPLINES, DISCIPLINE_ORDER } from '@/data/projects';
+import { Link } from 'react-router-dom';
 
-const TECHNICAL_SCOPE = [
+const TECHNICAL_AREAS = [
   {
-    discipline: 'systems' as const,
+    title: 'Game Development',
+    tools: 'Unity (C#) · Godot · Gameplay Mechanics · Game Physics · 2D & 3D',
+    note: 'Five years building gameplay loops, physics interactions, and Unity Editor tooling backed by automated tests.',
+    projectId: 'UnityAI',
+  },
+  {
+    title: 'VR / XR & 3D Tooling',
+    tools: 'Meta Quest · SteamVR · OpenGL · GLSL · Blender · Python / PyQt5',
+    note: 'VR locomotion and interaction rigs alongside an in-Krita OpenGL 3D texture viewport with dirty-rect GPU sync.',
+    projectId: 'krita-3d-model-preview',
+  },
+  {
     title: 'Desktop & Native Systems',
-    tools: 'Rust, Win32 (windows-sys), Tauri 2, WASAPI loopback, USB HID, Bluetooth',
-    proof:
-      'Built Discord-Translator for per-process local voice translation and Aula-Battery as a sub-megabyte Win32 GDI tray monitor.',
+    tools: 'Rust · Win32 (windows-sys) · Tauri 2 · WASAPI · USB HID',
+    note: 'Per-process voice translation in Discord-Translator and a sub-megabyte Win32 GDI tray monitor in Aula-Battery.',
+    projectId: 'Discord-Translator',
   },
   {
-    discipline: 'graphics' as const,
-    title: '3D Graphics, Game Engines & VR/XR',
-    tools: 'Unity, C#, Python, PyQt5, OpenGL, GLSL, ufbx / gltf, Blender, Meta Quest / SteamVR',
-    proof:
-      'Created krita-3d-model-preview for live brush-to-OpenGL texture painting on FBX/GLB models and UnityAI for C# mechanic generation.',
-  },
-  {
-    discipline: 'web' as const,
-    title: 'Interactive Web & Visual Editors',
-    tools: 'TypeScript, React 18/19, Vite, Tailwind CSS, Canvas 2D, Bootstrap 4 export',
-    proof:
-      'Engineered DesignBox with Figma-style snap guides, persistent rulers, and non-destructive F2U CSS sanitization.',
-  },
-  {
-    discipline: 'ai' as const,
-    title: 'Local AI & Agent Tooling',
-    tools: 'Ollama, Gemma 4, ONNX Runtime, Whisper, llama.cpp, Unity MCP, Python',
-    proof:
-      'Combined local inference sidecars and structured skill orchestration in Workflows-Agents and Gemma4Jarvis without cloud lock-in.',
+    title: 'Local AI & Web Tools',
+    tools: 'Ollama · ONNX Runtime · Whisper · Unity MCP · TypeScript · React',
+    note: 'Offline multi-agent Unity pipelines and visual web editors with smart snap guides and CSS sanitization.',
+    projectId: 'Workflows-Agents',
   },
 ];
 
-const WORKING_PRINCIPLES = [
+const EXPERIENCE = [
   {
-    label: 'Local-First Execution',
+    period: '2021 — Present',
+    role: 'Independent Game & Systems Developer',
+    place: 'Independent',
     detail:
-      'Audio capture, embeddings, LLM translation, and 3D mesh parsing stay on the user machine whenever hardware permits.',
+      'Commercial and indie Unity/C# game projects, VR/XR interaction systems, custom 3D editor plugins, and native Windows utilities.',
   },
   {
-    label: 'Direct Runtime Boundaries',
+    period: '2020 — 2021',
+    role: 'Game Developer',
+    place: 'Game Studio',
     detail:
-      'Prefer direct Win32 calls, zero-copy OpenGL texture uploads, and strict typed IPC contracts over heavy abstraction wrappers.',
+      'Developed Unity games focusing on physics systems, core gameplay mechanics, and player feel.',
   },
   {
-    label: 'Verified Tooling',
+    period: '2019 — 2020',
+    role: 'Foundations',
+    place: 'Personal Projects',
     detail:
-      'Ship measurable checks alongside code, from 305+ automated UnityAI tests to build-time GitHub data snapshots.',
+      'Built early C# games and prototypes, focusing on input handling, 2D/3D collision, and game design basics.',
   },
 ];
 
@@ -53,139 +55,111 @@ export function AboutPage() {
   const aboutImageUrl = `${import.meta.env.BASE_URL}images/about.jpg`;
 
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-8 lg:py-12 max-w-6xl">
-      <header className="pb-8 border-b border-[var(--border-line)]">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-          About LgrappaG
+    <div className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+      <header className="max-w-2xl mb-12">
+        <h1 className="font-serif-display text-5xl sm:text-6xl leading-[1.03] tracking-[-0.015em] text-[var(--text-primary)]">
+          About
         </h1>
-        <p className="mt-3 font-mono-tech text-xs text-[var(--text-muted)]">
-          Handle: LgrappaG / Nor¹
+        <p className="mt-4 text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]">
+          LgrappaG / Nor¹ — Game Developer & Systems Engineer.
         </p>
       </header>
 
-      <div className="pt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8 lg:gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-10 items-start">
         <div className="space-y-10 min-w-0">
-          <section aria-labelledby="bio-heading" className="space-y-4">
-            <h2
-              id="bio-heading"
-              className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-muted)]"
-            >
-              Profile
-            </h2>
+          {/* Bio */}
+          <section
+            aria-label="Profile"
+            className="bg-[var(--surface-glass)] backdrop-blur-md border border-[var(--border-line)] p-6 sm:p-8 space-y-4"
+          >
             <p className="text-base leading-relaxed text-[var(--text-primary)]">
-              I build native desktop utilities, 3D and game engine tooling, visual web editors, and local AI pipelines. My recent repositories focus on practical software that runs close to the operating system or graphics pipeline rather than thin cloud wrappers.
+              I've spent 5+ years developing games, gameplay mechanics, physics systems, and VR/XR experiences in Unity and C#, with Godot and Blender in the toolkit alongside them.
             </p>
             <p className="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
-              Depending on the problem, that means writing pure Win32 HID listeners in Rust, wiring Krita brush strokes directly into an OpenGL viewport, designing precision canvas editors in TypeScript, or running Unity C# and VR/XR workflows backed by local models.
+              Over time that engine and graphics work naturally extended into building the tools around it: native Rust utilities for Windows, OpenGL 3D texture viewports inside Krita, visual web editors in TypeScript, and local AI workflows that run without cloud lock-in.
             </p>
           </section>
 
-          <section aria-labelledby="scope-heading">
+          {/* 2-Column Typographic Technical Areas */}
+          <section aria-labelledby="areas-heading" className="space-y-4">
             <h2
-              id="scope-heading"
-              className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-muted)] pb-3 border-b border-[var(--border-line)]"
+              id="areas-heading"
+              className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-muted)]"
             >
-              Technical Scope
+              Areas of work
             </h2>
-            <div>
-              {TECHNICAL_SCOPE.map((item) => {
-                const meta = DISCIPLINES[item.discipline];
-                return (
-                  <div
-                    key={item.title}
-                    className="py-4 border-b border-[var(--border-line)] space-y-1.5"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className="w-2.5 h-2.5 shrink-0"
-                        style={{ backgroundColor: `var(${meta.inkVar})` }}
-                      />
-                      <h3 className="text-base font-semibold text-[var(--text-primary)]">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p className="pl-5 font-mono-tech text-xs text-[var(--text-muted)]">
-                      {item.tools}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {TECHNICAL_AREAS.map((area) => (
+                <div
+                  key={area.title}
+                  className="bg-[var(--surface-glass)] backdrop-blur-md border border-[var(--border-line)] p-5 flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-2">
+                    <h3 className="text-base font-medium text-[var(--text-primary)]">
+                      {area.title}
+                    </h3>
+                    <p className="font-mono-tech text-[11px] text-[var(--accent)] leading-relaxed">
+                      {area.tools}
                     </p>
-                    <p className="pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {item.proof}
+                    <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {area.note}
                     </p>
                   </div>
-                );
-              })}
-            </div>
-          </section>
 
-          <section aria-labelledby="principles-heading">
-            <h2
-              id="principles-heading"
-              className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-muted)] pb-3 border-b border-[var(--border-line)]"
-            >
-              Engineering Approach
-            </h2>
-            <div>
-              {WORKING_PRINCIPLES.map((item) => (
-                <div
-                  key={item.label}
-                  className="py-3.5 border-b border-[var(--border-line)] grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-2 sm:gap-6"
-                >
-                  <span className="font-mono-tech text-xs font-medium text-[var(--text-primary)]">
-                    {item.label}
-                  </span>
-                  <span className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {item.detail}
-                  </span>
+                  <Link
+                    to={`/?project=${encodeURIComponent(area.projectId)}`}
+                    className="text-xs text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] transition-colors self-start"
+                  >
+                    See {area.projectId} →
+                  </Link>
                 </div>
               ))}
             </div>
           </section>
 
-          <section aria-labelledby="disciplines-summary">
-            <h2
-              id="disciplines-summary"
-              className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-muted)] pb-3 border-b border-[var(--border-line)]"
-            >
-              Color Legend
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 border-b border-[var(--border-line)]">
-              {DISCIPLINE_ORDER.map((id) => {
-                const meta = DISCIPLINES[id];
-                return (
-                  <div
-                    key={id}
-                    className="py-3 pr-4 flex items-start gap-2.5 border-t border-[var(--border-line)] first:border-t-0 sm:nth-[2]:border-t-0"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="w-2.5 h-2.5 mt-1 shrink-0"
-                      style={{ backgroundColor: `var(${meta.inkVar})` }}
-                    />
-                    <div>
-                      <div className="font-mono-tech text-xs font-medium text-[var(--text-primary)]">
-                        {meta.label}
-                      </div>
-                      <p className="text-xs text-[var(--text-secondary)] mt-0.5 leading-relaxed">
-                        {meta.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+          {/* Experience Timeline */}
+          <section
+            aria-labelledby="experience-heading"
+            className="bg-[var(--surface-glass)] backdrop-blur-md border border-[var(--border-line)] divide-y divide-[var(--border-line)]"
+          >
+            <div className="px-6 py-3 font-mono-tech text-xs uppercase tracking-wider text-[var(--text-muted)]">
+              <h2 id="experience-heading">Experience</h2>
             </div>
+            {EXPERIENCE.map((item) => (
+              <div
+                key={item.period}
+                className="px-6 py-4 grid grid-cols-1 sm:grid-cols-[170px_minmax(0,1fr)] gap-1.5 sm:gap-6"
+              >
+                <div>
+                  <div className="font-mono-tech text-xs text-[var(--accent)]">
+                    {item.period}
+                  </div>
+                  <div className="text-xs text-[var(--text-muted)] mt-0.5">
+                    {item.place}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-sm font-medium text-[var(--text-primary)]">
+                    {item.role}
+                  </div>
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {item.detail}
+                  </p>
+                </div>
+              </div>
+            ))}
           </section>
         </div>
 
-        {/* Preserved Personal Cat Signature */}
-        <figure className="border border-[var(--border-line)] bg-[var(--bg-surface)]">
+        {/* Simple Natural Cat Photo */}
+        <figure className="bg-[var(--surface-glass)] backdrop-blur-md border border-[var(--border-line)] p-2.5">
           <img
             src={aboutImageUrl}
-            alt="Tabby cat portrait kept as a personal signature on the About page"
+            alt="Tabby cat sticking its tongue out on the About page"
             className="w-full aspect-[4/5] object-cover block"
           />
-          <figcaption className="px-3 py-2.5 border-t border-[var(--border-line)] flex items-center justify-between font-mono-tech text-xs text-[var(--text-muted)]">
-            <span>specimen / about.jpg</span>
-            <span>Nor¹</span>
+          <figcaption className="pt-2.5 px-1 text-xs text-[var(--text-muted)]">
+            blep. currently ignoring compiler warnings.
           </figcaption>
         </figure>
       </div>

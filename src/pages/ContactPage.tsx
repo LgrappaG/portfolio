@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 
 const EMAIL_ADDRESS = 'rondomman422@gmail.com';
 const GITHUB_URL = 'https://github.com/LgrappaG';
@@ -19,116 +19,85 @@ export function ContactPage() {
   };
 
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-8 lg:py-12 max-w-6xl">
-      <header className="pb-8 border-b border-[var(--border-line)]">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-          Contact
+    <div className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+      <header className="max-w-2xl mb-12">
+        <h1 className="font-serif-display text-5xl sm:text-6xl leading-[1.03] tracking-[-0.015em] text-[var(--text-primary)]">
+          Get in touch.
         </h1>
-        <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)] max-w-2xl">
-          Direct channels for desktop systems, Unity and 3D tooling, VR/XR projects, or custom interactive web software.
+        <p className="mt-4 text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]">
+          Open to game development, Unity and VR/XR projects, 3D tooling, or native desktop and web software.
         </p>
       </header>
 
-      <div className="pt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8 lg:gap-12 items-start">
-        <div className="space-y-8 min-w-0">
-          <section aria-labelledby="channels-heading">
-            <h2
-              id="channels-heading"
-              className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-muted)] pb-3 border-b border-[var(--border-line)]"
-            >
-              Direct Channels
-            </h2>
-
-            <div className="border-b border-[var(--border-line)] py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div>
-                <div className="font-mono-tech text-xs uppercase text-[var(--text-muted)]">
-                  Email
-                </div>
-                <a
-                  href={`mailto:${EMAIL_ADDRESS}`}
-                  className="mt-1 inline-block text-base sm:text-lg font-semibold text-[var(--text-primary)] underline underline-offset-4"
-                >
-                  {EMAIL_ADDRESS}
-                </a>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono-tech border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] transition-colors cursor-pointer"
-                >
-                  {copied ? <Check size={14} /> : <Copy size={14} />}
-                  <span>{copied ? 'Copied' : 'Copy Email'}</span>
-                </button>
-
-                <a
-                  href={`mailto:${EMAIL_ADDRESS}`}
-                  className="inline-flex items-center justify-center px-3.5 py-2 text-xs font-mono-tech bg-[var(--accent-solid)] text-[var(--accent-solid-text)] hover:opacity-90 transition-opacity"
-                >
-                  Open Mail Client
-                </a>
-              </div>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-12 items-center">
+        <div className="bg-[var(--surface-glass)] backdrop-blur-md border border-[var(--border-line)] divide-y divide-[var(--border-line)] min-w-0">
+          {/* Email Row */}
+          <div className="p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="min-w-0">
+              <div className="font-mono-tech text-xs text-[var(--text-muted)] mb-1">Email</div>
+              <a
+                href={`mailto:${EMAIL_ADDRESS}`}
+                className="text-lg font-medium text-[var(--text-primary)] underline decoration-[var(--accent)] underline-offset-4 break-all"
+              >
+                {EMAIL_ADDRESS}
+              </a>
             </div>
 
-            <div className="border-b border-[var(--border-line)] py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div>
-                <div className="font-mono-tech text-xs uppercase text-[var(--text-muted)]">
-                  GitHub
-                </div>
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-block text-base sm:text-lg font-semibold text-[var(--text-primary)] underline underline-offset-4"
-                >
-                  github.com/LgrappaG
-                </a>
-              </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-[var(--border-line)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                {copied ? <Check size={13} /> : <Copy size={13} />}
+                <span>{copied ? 'Copied' : 'Copy'}</span>
+              </button>
 
+              <a
+                href={`mailto:${EMAIL_ADDRESS}`}
+                className="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-medium bg-[var(--accent)] text-[var(--on-accent)] hover:opacity-90 transition-opacity"
+              >
+                <span>Open mail</span>
+                <ArrowUpRight size={13} />
+              </a>
+            </div>
+          </div>
+
+          {/* GitHub Row */}
+          <div className="p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <div className="font-mono-tech text-xs text-[var(--text-muted)] mb-1">GitHub</div>
               <a
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-3.5 py-2 text-xs font-mono-tech border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] transition-colors"
+                className="text-lg font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)] transition-colors"
               >
-                Open Profile
+                github.com/LgrappaG ↗
               </a>
             </div>
+            <span className="font-mono-tech text-xs text-[var(--text-muted)]">
+              Async · Worldwide
+            </span>
+          </div>
 
-            <div className="border-b border-[var(--border-line)] py-5 grid grid-cols-1 sm:grid-cols-[180px_minmax(0,1fr)] gap-2">
-              <span className="font-mono-tech text-xs uppercase text-[var(--text-muted)]">
-                Availability
-              </span>
-              <span className="text-sm text-[var(--text-secondary)]">
-                Remote collaboration worldwide, async-friendly across time zones.
-              </span>
-            </div>
-          </section>
-
-          <section aria-labelledby="notes-heading" className="space-y-3">
-            <h2
-              id="notes-heading"
-              className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-muted)]"
-            >
-              Project Context
-            </h2>
+          {/* Context Note */}
+          <div className="p-6">
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-              When writing by email, useful details include target operating system or engine version, whether inference or tooling must run offline, and any existing repository or prototype constraints.
+              When writing by email, it helps to mention your target platform or engine version (Unity, Godot, VR/XR, Windows), whether inference or tooling needs to run offline, and any existing repository constraints.
             </p>
-          </section>
+          </div>
         </div>
 
-        {/* Preserved Personal Cat Signature */}
-        <figure className="border border-[var(--border-line)] bg-[var(--bg-surface)]">
+        {/* Unboxed Transparent PNG Cutout */}
+        <figure className="flex flex-col items-center">
           <img
             src={contactImageUrl}
-            alt="Orange cat sitting inside an open desktop PC case kept as a personal signature on the Contact page"
-            className="w-full aspect-[4/3] object-cover block"
+            alt="Orange cat sitting inside an open desktop PC case"
+            className="w-full max-w-[300px] mx-auto h-auto object-contain drop-shadow-[0_22px_34px_rgba(0,0,0,0.65)]"
           />
-          <figcaption className="px-3 py-2.5 border-t border-[var(--border-line)] flex items-center justify-between font-mono-tech text-xs text-[var(--text-muted)]">
-            <span>hardware_check / contact.png</span>
-            <span>LgrappaG</span>
+          <figcaption className="mt-3 text-xs text-[var(--text-muted)] text-center">
+            checking airflow
           </figcaption>
         </figure>
       </div>

@@ -17,36 +17,82 @@ const NAV_ITEMS = [
 export function WorkbenchShell({ children }: WorkbenchShellProps) {
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const backdropUrl = `${import.meta.env.BASE_URL}images/Background.jpg`;
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] lg:flex">
+    <div className="relative min-h-screen flex flex-col text-[var(--text-primary)]">
+      {/* Fixed Poster Backdrop */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-10 pointer-events-none overflow-hidden bg-[var(--bg-canvas)]"
+      >
+        <img
+          src={backdropUrl}
+          alt=""
+          className="w-full h-full object-cover object-center scale-[1.03] opacity-[0.12] sepia-[0.2] blur-[2px] dark:opacity-100 dark:sepia-0 dark:blur-[3px] dark:brightness-[0.38] dark:contrast-[1.08]"
+        />
+        <div
+          className="absolute inset-0 hidden dark:block"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 25%, rgba(20, 17, 16, 0.35) 0%, rgba(20, 17, 16, 0.82) 78%, rgba(20, 17, 16, 0.94) 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-0 dark:hidden"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(243, 236, 226, 0.72) 0%, rgba(243, 236, 226, 0.9) 100%)',
+          }}
+        />
+      </div>
+
       <a
         href="#workbench-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:bg-[var(--accent-solid)] focus:text-[var(--accent-solid-text)] focus:text-xs font-mono-tech"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 py-1.5 focus:bg-[var(--accent)] focus:text-[var(--on-accent)] focus:text-xs font-mono-tech"
       >
         Skip to content
       </a>
 
-      {/* Mobile Top Bar */}
-      <header className="lg:hidden sticky top-0 z-40 border-b border-[var(--border-line)] bg-[var(--bg-surface)]">
-        <div className="flex items-center justify-between px-4 h-14">
+      {/* Quiet Editorial Header */}
+      <header className="sticky top-0 z-40 border-b border-[var(--border-line)] bg-[var(--surface-glass)] backdrop-blur-md">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
           <Link
             to="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-baseline gap-2 font-bold tracking-tight text-base text-[var(--text-primary)]"
+            className="flex items-baseline gap-2.5 shrink-0"
           >
-            <span>LgrappaG</span>
-            <span className="font-mono-tech text-xs font-normal text-[var(--text-muted)]">
-              Nor¹
+            <span className="font-serif-display text-2xl tracking-tight text-[var(--text-primary)]">
+              LgrappaG
             </span>
+            <span className="font-mono-tech text-xs text-[var(--accent)]">Nor¹</span>
           </Link>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-6">
+            <nav aria-label="Primary navigation" className="hidden sm:flex items-center gap-6">
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `text-sm transition-colors ${
+                      isActive
+                        ? 'text-[var(--text-primary)] font-medium underline decoration-[var(--accent)] decoration-2 underline-offset-8'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="p-2 border border-[var(--border-line)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] cursor-pointer"
+              className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
@@ -56,9 +102,9 @@ export function WorkbenchShell({ children }: WorkbenchShellProps) {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="p-2 border border-[var(--border-line)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] cursor-pointer"
+              className="sm:hidden p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
             >
-              {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
@@ -66,7 +112,7 @@ export function WorkbenchShell({ children }: WorkbenchShellProps) {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="border-t border-[var(--border-line)] bg-[var(--bg-surface)] px-4 py-3 space-y-1"
+            className="sm:hidden border-t border-[var(--border-line)] bg-[var(--surface-solid)] px-5 py-4 space-y-2"
           >
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -75,121 +121,19 @@ export function WorkbenchShell({ children }: WorkbenchShellProps) {
                 end={item.end}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center justify-between px-3 py-2.5 text-sm font-medium border ${
+                  `block py-1.5 text-sm ${
                     isActive
-                      ? 'bg-[var(--bg-active)] border-[var(--border-strong)] text-[var(--text-primary)]'
-                      : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
+                      ? 'text-[var(--accent)] font-medium'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`
                 }
               >
-                {({ isActive }) => (
-                  <>
-                    <span>{item.label}</span>
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="w-2 h-2 bg-[var(--text-primary)]"
-                      />
-                    )}
-                  </>
-                )}
+                {item.label}
               </NavLink>
             ))}
-
-            <div className="pt-2 mt-2 border-t border-[var(--border-line)] flex items-center gap-4 px-3 py-1 font-mono-tech text-xs">
-              <a
-                href="https://github.com/LgrappaG"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4"
-              >
-                GitHub
-              </a>
-              <a
-                href="mailto:rondomman422@gmail.com"
-                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4"
-              >
-                Email
-              </a>
-            </div>
           </nav>
         )}
       </header>
-
-      {/* Desktop Left Rail */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen border-r border-[var(--border-line)] bg-[var(--bg-surface)]">
-        <div className="p-6 border-b border-[var(--border-line)]">
-          <Link to="/" className="block group">
-            <div className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
-              LgrappaG
-            </div>
-            <div className="font-mono-tech text-xs text-[var(--text-muted)] mt-0.5">
-              Nor¹
-            </div>
-          </Link>
-          <p className="mt-4 text-xs leading-relaxed text-[var(--text-secondary)]">
-            Systems, desktop tooling, Unity and 3D plugins, and local AI software.
-          </p>
-        </div>
-
-        <nav aria-label="Primary navigation" className="flex-1 p-4 space-y-1">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                `flex items-center justify-between px-3 py-2.5 text-sm font-medium border transition-colors ${
-                  isActive
-                    ? 'bg-[var(--bg-active)] border-[var(--border-strong)] text-[var(--text-primary)]'
-                    : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <span>{item.label}</span>
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="w-2 h-2 bg-[var(--text-primary)]"
-                    />
-                  )}
-                </>
-              )}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="p-4 border-t border-[var(--border-line)] space-y-3">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="w-full flex items-center justify-between px-3 py-2 text-xs font-mono-tech border border-[var(--border-line)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-[var(--text-primary)] transition-colors cursor-pointer"
-          >
-            <span>{theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
-            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
-          </button>
-
-          <div className="flex items-center justify-between px-1 font-mono-tech text-xs text-[var(--text-secondary)]">
-            <a
-              href="https://github.com/LgrappaG"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--text-primary)] underline underline-offset-4"
-            >
-              GitHub
-            </a>
-            <a
-              href="mailto:rondomman422@gmail.com"
-              className="hover:text-[var(--text-primary)] underline underline-offset-4"
-            >
-              Email
-            </a>
-          </div>
-        </div>
-      </aside>
 
       <main id="workbench-main" className="flex-1 min-w-0">
         {children}

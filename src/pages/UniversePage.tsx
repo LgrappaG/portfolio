@@ -28,6 +28,7 @@ interface ThemePalette {
   borderStrong: string;
   textPrimary: string;
   textSecondary: string;
+  accent: string;
   inkByDiscipline: Record<DisciplineId, string>;
 }
 
@@ -37,18 +38,19 @@ function readThemePalette(): ThemePalette {
     styles.getPropertyValue(name).trim() || fallback;
 
   return {
-    canvas: readVar('--bg-canvas', '#0E1014'),
-    surface: readVar('--bg-surface', '#14171E'),
-    grid: readVar('--border-line', '#252B37'),
-    border: readVar('--border-line', '#252B37'),
-    borderStrong: readVar('--border-strong', '#4A5568'),
-    textPrimary: readVar('--text-primary', '#ECEFF4'),
-    textSecondary: readVar('--text-secondary', '#9CA6B5'),
+    canvas: readVar('--bg-canvas', '#141110'),
+    surface: readVar('--surface-solid', '#1B1715'),
+    grid: readVar('--border-line', 'rgba(237, 229, 216, 0.12)'),
+    border: readVar('--border-line', 'rgba(237, 229, 216, 0.12)'),
+    borderStrong: readVar('--border-strong', 'rgba(224, 138, 84, 0.42)'),
+    textPrimary: readVar('--text-primary', '#EDE5D8'),
+    textSecondary: readVar('--text-secondary', '#BFB5A8'),
+    accent: readVar('--accent', '#E08A54'),
     inkByDiscipline: {
-      systems: readVar('--ink-systems', '#F06443'),
-      graphics: readVar('--ink-graphics', '#5A96FF'),
-      ai: readVar('--ink-ai', '#2EC49D'),
-      web: readVar('--ink-web', '#E5A93B'),
+      systems: readVar('--ink-systems', '#E08A54'),
+      graphics: readVar('--ink-graphics', '#D9B382'),
+      ai: readVar('--ink-ai', '#8FA893'),
+      web: readVar('--ink-web', '#C96D5B'),
     },
   };
 }
@@ -206,7 +208,6 @@ export function UniversePage() {
       const bodies = bodiesRef.current;
       const bodyList = Array.from(bodies.values());
 
-      // Step physics simulation until kinetic energy settles.
       const energy = stepSimulation(
         bodies,
         graph.edges,
@@ -215,11 +216,14 @@ export function UniversePage() {
         draggedIdRef.current,
       );
 
-      // Clear background
+      // Transparent clear so Background.jpg stays subtly felt behind the graph
+      ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = palette.canvas;
+      ctx.globalAlpha = 0.72;
       ctx.fillRect(0, 0, width, height);
+      ctx.globalAlpha = 1;
 
-      // Draw subtle engineering grid in screen space tied to world camera
+      // Subtle warm hairline grid tied to world camera
       const gridStep = 48 * cam.zoom;
       if (gridStep >= 18) {
         ctx.save();
@@ -241,6 +245,11 @@ export function UniversePage() {
         ctx.restore();
       }
 
+      const toScreen = (wx: number, wy: number) => ({
+        x: (wx - cam.x) * cam.zoom + width / 2,
+        y: (wy - cam.y) * cam.zoom + height / 2,
+      });
+
       const activeFocusId = selectedId ?? hoveredIdRef.current;
       const connectedIds = new Set<string>();
       if (activeFocusId) {
@@ -251,12 +260,7 @@ export function UniversePage() {
         }
       }
 
-      const toScreen = (wx: number, wy: number) => ({
-        x: (wx - cam.x) * cam.zoom + width / 2,
-        y: (wy - cam.y) * cam.zoom + height / 2,
-      });
-
-      // Draw edges
+      // Draw edges calmly
       for (const edge of graph.edges) {
         const a = bodies.get(edge.source);
         const b = bodies.get(edge.target);
@@ -275,9 +279,9 @@ export function UniversePage() {
         }
         ctx.moveTo(pa.x, pa.y);
         ctx.lineTo(pb.x, pb.y);
-        ctx.strokeStyle = isHighlighted ? palette.borderStrong : palette.border;
-        ctx.globalAlpha = activeFocusId && !isHighlighted ? 0.25 : isHighlighted ? 0.95 : 0.75;
-        ctx.lineWidth = isHighlighted ? 1.75 : 1;
+        ctx.strokeStyle = isHighlighted ? palette.accent : palette.border;
+        ctx.globalAlpha = activeFocusId && !isHighlighted ? 0.2 : isHighlighted ? 0.9 : 0.7;
+        ctx.lineWidth = isHighlighted ? 1.5 : 1;
         ctx.stroke();
         ctx.restore();
       }
@@ -300,24 +304,21 @@ export function UniversePage() {
         const dimmed = activeFocusId !== null && !connectedIds.has(node.id);
 
         ctx.save();
-        ctx.globalAlpha = dimmed ? 0.32 : 1;
+        ctx.globalAlpha = dimmed ? 0.28 : 1;
 
-        // Outer square/ring marker for selected or hovered node
         if (isFocused) {
           ctx.beginPath();
           ctx.arc(node.x, node.y, node.radius + 5, 0, Math.PI * 2);
           ctx.strokeStyle = palette.textPrimary;
-          ctx.lineWidth = 1.5;
+          ctx.lineWidth = 1.25;
           ctx.stroke();
         }
 
-        // Node fill
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
         ctx.fillStyle = ink;
         ctx.fill();
 
-        // Crisp 1px border
         ctx.strokeStyle = palette.surface;
         ctx.lineWidth = 1.5;
         ctx.stroke();
@@ -325,7 +326,7 @@ export function UniversePage() {
         ctx.restore();
       }
 
-      // Compute non-overlapping label boxes in screen space
+      // Non-overlapping label boxes
       ctx.font = '500 11px "IBM Plex Mono", monospace';
       const placements = computeLabelPlacements(
         screenBodies,
@@ -341,7 +342,7 @@ export function UniversePage() {
         const dimmed = activeFocusId !== null && !connectedIds.has(node.id);
 
         ctx.save();
-        ctx.globalAlpha = dimmed ? 0.35 : 1;
+        ctx.globalAlpha = dimmed ? 0.3 : 1;
         ctx.font = isFocused
           ? '600 11.5px "IBM Plex Mono", monospace'
           : '500 11px "IBM Plex Mono", monospace';
@@ -356,7 +357,7 @@ export function UniversePage() {
 
         ctx.fillStyle = palette.surface;
         ctx.fillRect(boxLeft, boxTop, placement.width, placement.height);
-        ctx.strokeStyle = isFocused ? palette.borderStrong : palette.border;
+        ctx.strokeStyle = isFocused ? palette.accent : palette.border;
         ctx.lineWidth = 1;
         ctx.strokeRect(boxLeft + 0.5, boxTop + 0.5, placement.width - 1, placement.height - 1);
 
@@ -526,20 +527,21 @@ export function UniversePage() {
   };
 
   return (
-    <div className="h-[calc(100vh-3.5rem)] lg:h-screen flex flex-col bg-[var(--bg-canvas)] overflow-hidden">
-      {/* Top Toolbar */}
-      <div className="border-b border-[var(--border-line)] bg-[var(--bg-surface)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <h1 className="font-bold text-sm tracking-tight text-[var(--text-primary)] mr-2">
-            Universe Graph
+    <div className="h-[calc(100vh-4rem)] flex flex-col overflow-hidden">
+      {/* Quiet Toolbar */}
+      <div className="border-b border-[var(--border-line)] bg-[var(--surface-glass)] backdrop-blur-md px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+          <h1 className="font-serif-display text-xl text-[var(--text-primary)] mr-1">
+            Universe
           </h1>
+
           <button
             type="button"
             onClick={() => setFilter('all')}
-            className={`px-2.5 py-1 font-mono-tech text-xs border transition-colors cursor-pointer ${
+            className={`text-xs transition-colors cursor-pointer ${
               filter === 'all'
-                ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-text)] border-[var(--accent-solid)]'
-                : 'bg-[var(--bg-canvas)] text-[var(--text-secondary)] border-[var(--border-line)] hover:border-[var(--border-strong)]'
+                ? 'text-[var(--text-primary)] font-medium underline decoration-[var(--accent)] underline-offset-4'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
             }`}
           >
             All ({PROJECTS.length})
@@ -553,20 +555,16 @@ export function UniversePage() {
                 key={id}
                 type="button"
                 onClick={() => setFilter(id)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-mono-tech text-xs border transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 text-xs transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-text)] border-[var(--accent-solid)]'
-                    : 'bg-[var(--bg-canvas)] text-[var(--text-secondary)] border-[var(--border-line)] hover:border-[var(--border-strong)]'
+                    ? 'text-[var(--text-primary)] font-medium underline decoration-[var(--accent)] underline-offset-4'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className="w-2 h-2 shrink-0"
-                  style={{
-                    backgroundColor: active
-                      ? 'var(--accent-solid-text)'
-                      : `var(${meta.inkVar})`,
-                  }}
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: `var(${meta.inkVar})` }}
                 />
                 <span>{meta.label}</span>
               </button>
@@ -574,7 +572,7 @@ export function UniversePage() {
           })}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <label htmlFor="universe-node-jump" className="sr-only">
             Jump to repository node
           </label>
@@ -582,9 +580,9 @@ export function UniversePage() {
             id="universe-node-jump"
             value={selectedId ?? ''}
             onChange={(e) => selectProjectById(e.target.value || null)}
-            className="px-2.5 py-1 font-mono-tech text-xs border border-[var(--border-line)] bg-[var(--bg-canvas)] text-[var(--text-primary)] cursor-pointer"
+            className="px-2.5 py-1 font-mono-tech text-xs border border-[var(--border-line)] bg-[var(--surface-solid)] text-[var(--text-primary)] cursor-pointer"
           >
-            <option value="">Select node ({graph.nodes.length})</option>
+            <option value="">Jump to node ({graph.nodes.length})</option>
             {graph.nodes.map((node) => (
               <option key={node.id} value={node.id}>
                 {node.name}
@@ -592,18 +590,18 @@ export function UniversePage() {
             ))}
           </select>
 
-          <div className="flex items-center border border-[var(--border-line)] bg-[var(--bg-canvas)] font-mono-tech text-xs">
+          <div className="flex items-center border border-[var(--border-line)] bg-[var(--surface-solid)] font-mono-tech text-xs">
             <button
               type="button"
               onClick={() => setZoomClamped(cameraRef.current.zoom - 0.15)}
               aria-label="Zoom out"
-              className="p-1.5 hover:bg-[var(--bg-hover)] text-[var(--text-primary)] border-r border-[var(--border-line)] cursor-pointer"
+              className="p-1.5 hover:bg-[var(--surface-hover)] text-[var(--text-primary)] border-r border-[var(--border-line)] cursor-pointer"
             >
               <Minus size={14} />
             </button>
             <span
               data-testid="universe-zoom-readout"
-              className="px-2.5 min-w-[54px] text-center text-[var(--text-secondary)]"
+              className="px-2.5 min-w-[52px] text-center text-[var(--text-secondary)]"
             >
               {zoomPercent}%
             </span>
@@ -611,7 +609,7 @@ export function UniversePage() {
               type="button"
               onClick={() => setZoomClamped(cameraRef.current.zoom + 0.15)}
               aria-label="Zoom in"
-              className="p-1.5 hover:bg-[var(--bg-hover)] text-[var(--text-primary)] border-l border-[var(--border-line)] cursor-pointer"
+              className="p-1.5 hover:bg-[var(--surface-hover)] text-[var(--text-primary)] border-l border-[var(--border-line)] cursor-pointer"
             >
               <Plus size={14} />
             </button>
@@ -619,7 +617,7 @@ export function UniversePage() {
               type="button"
               onClick={resetView}
               aria-label="Reset zoom and center view"
-              className="p-1.5 hover:bg-[var(--bg-hover)] text-[var(--text-primary)] border-l border-[var(--border-line)] cursor-pointer"
+              className="p-1.5 hover:bg-[var(--surface-hover)] text-[var(--text-primary)] border-l border-[var(--border-line)] cursor-pointer"
             >
               <RotateCcw size={14} />
             </button>
@@ -627,7 +625,7 @@ export function UniversePage() {
         </div>
       </div>
 
-      {/* Canvas + Inspector Drawer */}
+      {/* Canvas + Detail Drawer */}
       <div className="flex-1 relative flex min-h-0">
         <div ref={containerRef} className="flex-1 relative min-w-0 min-h-0">
           <canvas
@@ -640,17 +638,16 @@ export function UniversePage() {
             className="block w-full h-full touch-none"
           />
 
-          {/* Compact Legend Bar */}
-          <div className="pointer-events-none absolute left-3 bottom-3 border border-[var(--border-line)] bg-[var(--bg-surface)]/95 px-3 py-2 font-mono-tech text-[11px] text-[var(--text-secondary)] flex flex-wrap gap-x-4 gap-y-1">
-            <span>{graph.nodes.length} nodes</span>
-            <span>{graph.edges.length} edges</span>
-            <span>Solid wire: shared language</span>
-            <span>Dashed wire: shared discipline</span>
+          <div className="pointer-events-none absolute left-4 bottom-4 border border-[var(--border-line)] bg-[var(--surface-glass)] backdrop-blur-md px-3 py-1.5 font-mono-tech text-[11px] text-[var(--text-secondary)] flex flex-wrap gap-x-4 gap-y-1">
+            <span>{graph.nodes.length} repos</span>
+            <span>{graph.edges.length} links</span>
+            <span>Solid: shared language</span>
+            <span>Dashed: shared discipline</span>
           </div>
         </div>
 
         {selectedProject && (
-          <div className="absolute inset-0 z-20 lg:static lg:inset-auto lg:w-[390px] lg:shrink-0 border-l border-[var(--border-line)] bg-[var(--bg-surface)] overflow-y-auto">
+          <div className="absolute inset-0 z-20 lg:static lg:inset-auto lg:w-[400px] lg:shrink-0 border-l border-[var(--border-line)] bg-[var(--surface-glass)] backdrop-blur-md overflow-y-auto p-4">
             <ProjectInspector
               project={selectedProject}
               mode="universe"

@@ -3,24 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LgrappaG — Systems, 3D Tooling & Local AI</title>
+    <title>LgrappaG — Game Developer & Systems Engineer</title>
     <meta
       name="description"
-      content="Portfolio of LgrappaG (Nor¹): native Rust desktop utilities, in-Krita and Unity 3D tooling, visual web editors, and local AI systems."
+      content="Portfolio of LgrappaG (Nor¹): Unity & C# game development, VR/XR interactions, native Rust desktop utilities, 3D plugins, and local AI software."
     />
-    <meta name="theme-color" content="#0E1014" />
+    <meta name="theme-color" content="#141110" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
       (() => {
         try {
           const saved = localStorage.getItem('theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const isDark = saved ? saved === 'dark' : prefersDark;
+          const isDark = saved !== 'light';
           document.documentElement.classList.toggle('dark', isDark);
         } catch {
           document.documentElement.classList.add('dark');
