@@ -1,6 +1,7 @@
 import { ArrowUpRight, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { DISCIPLINES } from '@/data/projects';
+import { ArchitectureDiagram } from '@/components/ArchitectureDiagram';
 import type { ProjectEntry } from '@/types/portfolio';
 
 interface ProjectInspectorProps {
@@ -15,7 +16,7 @@ export function ProjectInspector({ project, mode = 'work', onClose }: ProjectIns
   return (
     <aside
       aria-label={`Details for ${project.name}`}
-      className="bg-[var(--surface-glass)] backdrop-blur-md border border-[var(--border-line)] p-6 space-y-6 text-[var(--text-primary)]"
+      className="bg-[var(--surface-glass)] backdrop-blur-md border border-[var(--border-line)] p-6 space-y-5 text-[var(--text-primary)]"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
@@ -35,36 +36,20 @@ export function ProjectInspector({ project, mode = 'work', onClose }: ProjectIns
             type="button"
             onClick={onClose}
             aria-label="Close details"
-            className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            className="ui-press p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             <X size={16} />
           </button>
         )}
       </div>
 
+      <div className="border border-[var(--border-line)] bg-[var(--bg-canvas)]/70 p-2.5">
+        <ArchitectureDiagram project={project} compact />
+      </div>
+
       <p className="text-sm leading-relaxed text-[var(--text-secondary)] break-words">
         {project.architectureNote}
       </p>
-
-      {project.pipeline.length > 0 && (
-        <div className="pt-4 border-t border-[var(--border-line)]">
-          <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-2.5">
-            Pipeline
-          </div>
-          <div className="flex flex-wrap items-center gap-y-1.5 gap-x-2 text-xs">
-            {project.pipeline.map((stage, idx) => (
-              <span key={stage.label} className="inline-flex items-center gap-2">
-                <span className="text-[var(--text-primary)] font-medium">{stage.label}</span>
-                {idx < project.pipeline.length - 1 && (
-                  <span aria-hidden="true" className="text-[var(--accent)]">
-                    →
-                  </span>
-                )}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
 
       {project.highlights.length > 0 && (
         <ul className="pt-4 border-t border-[var(--border-line)] space-y-2.5">
@@ -88,7 +73,7 @@ export function ProjectInspector({ project, mode = 'work', onClose }: ProjectIns
           href={project.repoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[var(--accent)] text-[var(--on-accent)] hover:opacity-90 transition-opacity"
+          className="ui-press inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[var(--accent)] text-[var(--on-accent)] hover:opacity-90"
         >
           <span>View on GitHub</span>
           <ArrowUpRight size={13} />
