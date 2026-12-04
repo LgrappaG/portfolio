@@ -76,6 +76,7 @@ export function ArchitectureDiagram({
                 strokeWidth="1.25"
                 strokeDasharray={conn.dashed ? '5,4' : undefined}
                 markerEnd={markerEnd}
+                className={conn.accent ? 'schematic-flow-path' : undefined}
               />
             );
           })}
@@ -125,7 +126,7 @@ export function ArchitectureDiagram({
           })}
         </g>
 
-        {/* Editorial italic serif marginalia callout + dashed quadratic leader */}
+        {/* Crisp mono technical callout + dashed quadratic leader */}
         <g>
           {spec.callouts.map((callout, idx) => (
             <g key={idx}>
@@ -134,9 +135,8 @@ export function ArchitectureDiagram({
                 y={callout.y}
                 textAnchor={callout.anchor}
                 fill="var(--text-secondary)"
-                fontSize="14"
-                fontStyle="italic"
-                fontFamily="var(--font-serif)"
+                fontSize="10.5"
+                fontFamily="var(--font-mono)"
               >
                 {callout.text}
               </text>

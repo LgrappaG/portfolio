@@ -1,4 +1,4 @@
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { DISCIPLINES } from '@/data/projects';
 import { ArchitectureDiagram } from '@/components/ArchitectureDiagram';
@@ -16,14 +16,14 @@ export function ProjectInspector({ project, mode = 'work', onClose }: ProjectIns
   return (
     <aside
       aria-label={`Details for ${project.name}`}
-      className="bg-[var(--surface-glass)] backdrop-blur-md border border-[var(--border-line)] p-6 space-y-5 text-[var(--text-primary)]"
+      className="glass-surface rounded-lg p-6 space-y-5 text-[var(--text-primary)]"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="font-mono-tech text-xs text-[var(--accent)]">
             {discipline.label} · {project.updatedMonth}
           </div>
-          <h2 className="font-serif-display text-3xl leading-tight tracking-tight text-[var(--text-primary)] mt-1 break-words">
+          <h2 className="font-display font-semibold text-2xl sm:text-3xl leading-tight text-[var(--text-primary)] mt-1 break-words">
             {project.name}
           </h2>
           <p className="font-mono-tech text-xs text-[var(--text-muted)] mt-1">
@@ -43,7 +43,7 @@ export function ProjectInspector({ project, mode = 'work', onClose }: ProjectIns
         )}
       </div>
 
-      <div className="border border-[var(--border-line)] bg-[var(--bg-canvas)]/70 p-2.5">
+      <div className="rounded-md border border-[var(--border-line)] bg-[var(--surface-elevated)] p-2.5">
         <ArchitectureDiagram project={project} compact />
       </div>
 
@@ -82,16 +82,18 @@ export function ProjectInspector({ project, mode = 'work', onClose }: ProjectIns
         {mode === 'work' ? (
           <Link
             to={`/universe?focus=${encodeURIComponent(project.id)}`}
-            className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors"
+            className="inline-flex items-center gap-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors"
           >
-            Open in Universe →
+            <span>Open in Universe</span>
+            <ArrowRight size={12} />
           </Link>
         ) : (
           <Link
             to={`/?project=${encodeURIComponent(project.id)}`}
-            className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors"
+            className="inline-flex items-center gap-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors"
           >
-            View in Work →
+            <span>View in Work</span>
+            <ArrowRight size={12} />
           </Link>
         )}
       </div>

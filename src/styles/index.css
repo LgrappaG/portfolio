@@ -3,18 +3,18 @@
 
 :root {
   --bg-canvas: #F3ECE2;
-  --surface-glass: rgba(247, 241, 232, 0.86);
+  --surface-glass: rgba(250, 246, 240, 0.78);
   --surface-solid: #FAF6F0;
-  --surface-elevated: #FFFDF9;
-  --surface-hover: rgba(184, 83, 30, 0.07);
-  --surface-active: rgba(184, 83, 30, 0.13);
-  --border-line: rgba(26, 22, 20, 0.13);
-  --border-strong: rgba(184, 83, 30, 0.45);
+  --surface-elevated: rgba(255, 253, 249, 0.90);
+  --surface-hover: rgba(184, 83, 30, 0.08);
+  --surface-active: rgba(184, 83, 30, 0.14);
+  --border-line: rgba(26, 22, 20, 0.14);
+  --border-strong: rgba(184, 83, 30, 0.48);
   --text-primary: #1A1614;
   --text-secondary: #4D443D;
   --text-muted: #786D64;
   --accent: #B8531E;
-  --accent-soft: rgba(184, 83, 30, 0.11);
+  --accent-soft: rgba(184, 83, 30, 0.12);
   --on-accent: #FAF6F0;
 
   --ink-systems: #B8531E;
@@ -22,26 +22,25 @@
   --ink-ai: #476B53;
   --ink-web: #9E4739;
 
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 :root.dark {
-  --bg-canvas: #141110;
-  --surface-glass: rgba(20, 17, 16, 0.80);
-  --surface-solid: #1B1715;
-  --surface-elevated: #221D1A;
-  --surface-hover: rgba(224, 138, 84, 0.08);
-  --surface-active: rgba(224, 138, 84, 0.14);
-  --border-line: rgba(237, 229, 216, 0.12);
-  --border-strong: rgba(224, 138, 84, 0.42);
-  --text-primary: #EDE5D8;
-  --text-secondary: #BFB5A8;
-  --text-muted: #8C8277;
+  --bg-canvas: #110F0E;
+  --surface-glass: rgba(24, 21, 19, 0.72);
+  --surface-solid: #181513;
+  --surface-elevated: rgba(20, 17, 16, 0.86);
+  --surface-hover: rgba(224, 138, 84, 0.09);
+  --surface-active: rgba(224, 138, 84, 0.16);
+  --border-line: rgba(74, 64, 56, 0.75);
+  --border-strong: rgba(224, 138, 84, 0.55);
+  --text-primary: #EFE8DC;
+  --text-secondary: #B8AEA1;
+  --text-muted: #82786D;
   --accent: #E08A54;
-  --accent-soft: rgba(224, 138, 84, 0.14);
-  --on-accent: #141110;
+  --accent-soft: #2A1D15;
+  --on-accent: #110F0E;
 
   --ink-systems: #E08A54;
   --ink-graphics: #D9B382;
@@ -75,71 +74,66 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.font-serif-display {
-  font-family: var(--font-serif);
+.font-display {
+  font-family: var(--font-sans);
+  letter-spacing: -0.025em;
 }
 
 .font-mono-tech {
   font-family: var(--font-mono);
 }
 
-/* Emil Kowalski motion craft: explicit composite/color properties + tactile press */
+/* Version B Frosted Glass surface */
+.glass-surface {
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-line);
+}
+
+/* Single Motion Curve: cubic-bezier(0.23, 1, 0.32, 1) */
 .ui-press {
   transition:
     transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
-    color 150ms ease-out,
-    background-color 150ms ease-out,
-    border-color 150ms ease-out,
-    opacity 150ms ease-out;
+    color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .ui-press:active {
   transform: scale(0.97);
 }
 
-@keyframes drawerSlideIn {
+@keyframes schematicFlow {
   from {
-    opacity: 0;
-    transform: translateX(20px);
+    stroke-dashoffset: 18;
   }
   to {
-    opacity: 1;
-    transform: translateX(0);
+    stroke-dashoffset: 0;
   }
 }
 
-.drawer-enter {
-  animation: drawerSlideIn 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
-}
-
-@keyframes fadeUpIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-up {
-  animation: fadeUpIn 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+.group:hover .schematic-flow-path,
+.schematic-flow-active .schematic-flow-path {
+  stroke-dasharray: 6 3;
+  animation: schematicFlow 900ms linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .drawer-enter,
-  .fade-up {
-    animation: none;
-  }
   .ui-press {
     transition: none;
   }
   .ui-press:active {
     transform: none;
+  }
+  .group:hover .schematic-flow-path,
+  .schematic-flow-active .schematic-flow-path {
+    animation: none;
+    stroke-dasharray: none;
   }
 }
 

@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "sync-github": "node scripts/sync-github.mjs",
+    "bake-hero": "node scripts/bake-hero-clouds.mjs",
     "dev": "vite",
     "type-check": "tsc --noEmit",
     "test": "node scripts/run-tests.mjs",
@@ -14,6 +15,7 @@
   },
   "dependencies": {
     "lucide-react": "^0.511.0",
+    "motion": "^14.14.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.6.0"

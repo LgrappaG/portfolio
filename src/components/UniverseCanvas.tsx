@@ -44,13 +44,13 @@ function readThemePalette(): ThemePalette {
     styles.getPropertyValue(name).trim() || fallback;
 
   return {
-    canvas: readVar('--bg-canvas', '#141110'),
-    surface: readVar('--surface-solid', '#1B1715'),
-    border: readVar('--border-line', 'rgba(237, 229, 216, 0.12)'),
-    borderStrong: readVar('--border-strong', 'rgba(224, 138, 84, 0.42)'),
-    textPrimary: readVar('--text-primary', '#EDE5D8'),
-    textSecondary: readVar('--text-secondary', '#BFB5A8'),
-    textMuted: readVar('--text-muted', '#8C8277'),
+    canvas: readVar('--bg-canvas', '#110F0E'),
+    surface: readVar('--surface-solid', '#181513'),
+    border: readVar('--border-line', 'rgba(74, 64, 56, 0.75)'),
+    borderStrong: readVar('--border-strong', 'rgba(224, 138, 84, 0.55)'),
+    textPrimary: readVar('--text-primary', '#EFE8DC'),
+    textSecondary: readVar('--text-secondary', '#B8AEA1'),
+    textMuted: readVar('--text-muted', '#82786D'),
     accent: readVar('--accent', '#E08A54'),
     inkByDiscipline: {
       systems: readVar('--ink-systems', '#E08A54'),
@@ -618,12 +618,12 @@ export function UniverseCanvas({
   };
 
   return (
-    <div className="flex flex-col h-full min-h-0 border border-[var(--border-line)] bg-[var(--surface-glass)] backdrop-blur-md">
+    <div className="glass-surface rounded-lg overflow-hidden flex flex-col h-full min-h-0">
       {/* Quiet Editorial Toolbar */}
       <div className="border-b border-[var(--border-line)] px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
           {mode === 'fullscreen' && (
-            <h1 className="font-serif-display text-xl text-[var(--text-primary)] mr-1">
+            <h1 className="font-display font-semibold text-lg text-[var(--text-primary)] mr-1">
               Universe
             </h1>
           )}

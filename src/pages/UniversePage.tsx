@@ -38,7 +38,7 @@ export function UniversePage() {
 
   return (
     <div className="h-[calc(100vh-4rem)] flex flex-col overflow-hidden">
-      <div className="border-b border-[var(--border-line)] bg-[var(--surface-glass)] backdrop-blur-md px-5 sm:px-8 py-2 flex items-center justify-between gap-4">
+      <div className="glass-surface border-x-0 border-t-0 px-5 sm:px-8 py-2 flex items-center justify-between gap-4">
         <Link
           to="/"
           className="ui-press inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--accent)]"
@@ -62,7 +62,7 @@ export function UniversePage() {
         </div>
 
         {selectedProject && (
-          <div className="absolute inset-0 z-20 lg:static lg:inset-auto lg:w-[420px] lg:shrink-0 border-l border-[var(--border-line)] bg-[var(--surface-glass)] backdrop-blur-md overflow-y-auto p-4">
+          <div className="glass-surface border-y-0 border-r-0 absolute inset-0 z-20 lg:static lg:inset-auto lg:w-[420px] lg:shrink-0 overflow-y-auto p-4">
             <ProjectInspector
               project={selectedProject}
               mode="universe"
